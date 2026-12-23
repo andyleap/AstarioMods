@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AstarioMods.Common</AssemblyName>
+    <RootNamespace>AstarioMods.Common</RootNamespace>
+  </PropertyGroup>
+</Project>

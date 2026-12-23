@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>AstarioMods.ControlGroups</AssemblyName>
+    <RootNamespace>AstarioMods.ControlGroups</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Common is its own plugin, deployed on its own: don't copy it here. -->
+    <ProjectReference Include="..\Common\Common.csproj" Private="false" />
+  </ItemGroup>
+</Project>

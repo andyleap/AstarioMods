@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy each mod dll into BepInEx/plugins/AstarioMods. The game locks the dlls while it runs: that copy then only warns. -->
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDir)" SkipUnchangedFiles="true" Retries="0" ContinueOnError="WarnAndContinue" />
+  </Target>
+</Project>

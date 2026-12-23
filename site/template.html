@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --text: #1c2330; --dim: #5b6575; --line: #dde1e8; --accent: #1f6feb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f131a; --card: #171d27; --text: #e6e9ef; --dim: #9aa5b5; --line: #2a3342; --accent: #4c8dff; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, sans-serif; }
+  nav, main, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  nav a { text-decoration: none; }
+  nav a[aria-current] { color: var(--text); font-weight: 600; }
+  main { padding-top: 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { margin-top: 36px; font-size: 1.3rem; }
+  h3 { font-size: 1.05rem; }
+  a { color: var(--accent); }
+  li { margin: 6px 0; }
+  code { background: var(--line); border-radius: 4px; padding: 1px 5px; font-size: .9em; overflow-wrap: anywhere; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  table { display: block; overflow-x: auto; border-collapse: collapse; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+            border-radius: 8px; padding: 10px 20px; }
+  footer { color: var(--dim); font-size: .9rem; padding-top: 24px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+<nav>$nav</nav>
+<main>
+$body
+</main>
+<footer>Not affiliated with the developers of Astario. <a href="$source">This page's source on GitHub</a></footer>
+</body>
+</html>

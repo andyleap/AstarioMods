@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy to Local.props (gitignored) and point at your Astario install. -->
+  <PropertyGroup>
+    <GameDir>D:\SteamLibrary\steamapps\common\Astario</GameDir>
+  </PropertyGroup>
+</Project>

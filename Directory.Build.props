@@ -1,0 +1,47 @@
+<Project>
+  <!-- Machine-specific settings (GameDir), not in git. Copy Local.props.example to Local.props. -->
+  <Import Project="$(MSBuildThisFileDirectory)Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+
+    <!-- Game folder: -p:GameDir=..., else Local.props, else the ASTARIO_DIR environment variable, else the default Steam library -->
+    <GameDir Condition="'$(GameDir)' == '' and '$(ASTARIO_DIR)' != ''">$(ASTARIO_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Astario</GameDir>
+    <BepInExDir>$(GameDir)\BepInEx</BepInExDir>
+    <!-- All mods deploy side by side into one folder -->
+    <PluginDir>$(BepInExDir)\plugins\AstarioMods</PluginDir>
+  </PropertyGroup>
+
+  <!-- BepInEx + IL2CPP interop. Never copied: the game provides them. -->
+  <ItemGroup>
+    <Reference Include="$(BepInExDir)\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\BepInEx.Unity.Common.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Il2Cppmscorlib.dll" Private="false" />
+    <!-- CoreModule is aliased: its UnityEngine namespace clashes with the other modules'. Use `extern alias UnityCore;`. -->
+    <Reference Include="$(BepInExDir)\interop\UnityEngine.CoreModule.dll" Private="false" Aliases="UnityCore" />
+    <Reference Include="$(BepInExDir)\interop\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Core.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Engine.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Entities.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Content.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\ClientSettings.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\UI.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Modules.Docking.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\interop\Modules.Conduits.dll" Private="false" />
+  </ItemGroup>
+</Project>
