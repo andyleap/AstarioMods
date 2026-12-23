@@ -7,6 +7,9 @@ provides the [toolbar and windows](../Common/README.md#using-the-toolbar-and-win
 [INSTALL.md](../../INSTALL.md).
 
 ## Using it
+
+![The acceleration limiter panel with the Docking preset active](images/panel.png)
+
 Sit in the ship's pilot seat, pick a preset and switch on **Limit acceleration**. The panel shows one row per direction relative to the pilot seat
 (Forward, Back, Up, Down, Right, Left), with these columns:
 - **Target:** the acceleration you want at full input. Leave it blank (*free*) to leave that direction alone. You can
@@ -19,6 +22,8 @@ Sit in the ship's pilot seat, pick a preset and switch on **Limit acceleration**
 
 **Compact mode:** the `–` button in the title bar shrinks the panel to **Off** and the seat's presets, small enough to
 leave open. Clicking a preset selects it and switches limiting on. `≡` brings the full panel back.
+
+![The compact preset picker](images/compact.png)
 
 **Engine priority:** the panel has a row for each kind of thruster the ship has, in order. Use ▲/▼ to swap a kind
 with its neighbour. In each direction, the thrust the target needs comes from the first kind. The next kind makes up

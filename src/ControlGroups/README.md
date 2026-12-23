@@ -10,9 +10,14 @@ Sit in a pilot seat and open **Groups** on the toolbar.
    to add it, and click it again to take it out. It uses the game's own hover, so only blocks within your reach can be picked. Free the cursor with the game's free-mouse key, or just aim the
    crosshair. Clicks don't reach the game's tools meanwhile. The group's blocks keep the game's green outline
    highlight while you select; the block under the cursor gets the game's own hover highlight. **Esc** finishes.
+
+![Selecting blocks for a group: the group's docking clamps are outlined in green](images/selecting.png)
+
 3. **Switch** turns the group off if any of its blocks is on, otherwise on. **set key** binds a key (Ctrl, Shift and Alt
    allowed; Esc cancels, Backspace clears). Pick keys the game doesn't use.
 4. `–` in the title bar shrinks the window to just the group buttons.
+
+![The compact window, with a group on and a group off](images/compact.png)
 
 The count beside a group is how many of its blocks are on the ship now (`present/total` if some are gone, for example
 a part that split off).

@@ -5,6 +5,7 @@
 
 Every src/<Name>/README.md gets its own page. A README's "# For mod developers" heading and what follows it are left
 out. Links between pages are rewritten, other repository files link to GitHub, and a broken link fails the build.
+Images (`![alt](images/x.png)`, next to the README) are copied to _site/img/, and a missing one fails the build.
 """
 import html
 import os
@@ -76,11 +77,25 @@ def main():
         errors.append(f"{source}: broken link {href}")
         return href
 
+    images = {}  # repository path -> file name under _site/img
+
+    def image(source, src):
+        if re.match(r"[a-z]+:", src):
+            return src
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(source), src))
+        if not (ROOT / target).is_file():
+            errors.append(f"{source}: missing image {src}")
+            return src
+        images[target] = target.replace("src/", "", 1).replace("/", "-")
+        return "img/" + images[target]
+
     for path, doc in docs.items():
         for token in doc["tokens"]:
             for child in token.children or []:
                 if child.type == "link_open":
                     child.attrSet("href", rewrite(path, child.attrGet("href")))
+                elif child.type == "image":
+                    child.attrSet("src", image(path, child.attrGet("src")))
 
     template = Template((ROOT / "site" / "template.html").read_text(encoding="utf-8"))
     shutil.rmtree(OUT, ignore_errors=True)
@@ -97,6 +112,11 @@ def main():
         page = template.substitute(title=html.escape(doc["title"]), nav=nav, body=body, source=BLOB + path)
         (OUT / doc["out"]).write_text(page, encoding="utf-8")
         print(f"{path} -> _site/{doc['out']}")
+
+    if images:
+        (OUT / "img").mkdir()
+        for repo_path, name in images.items():
+            shutil.copy(ROOT / repo_path, OUT / "img" / name)
 
     if errors:
         sys.exit("\n".join(errors))
